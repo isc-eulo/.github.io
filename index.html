@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desarrollador Full Stack & DevSecOps</title>
+    <!-- Scripts de React (CDN) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel para JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #0d47a1, #006064);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: #ffeb3b;
+            font-weight: 600;
+        }
+        
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .skill {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill:hover {
+            transform: translateY(-10px);
+        }
+        
+        .skill-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        
+        .java { color: #f89820; }
+        .git { color: #f14e32; }
+        .devops { color: #00a1e0; }
+        .devsecops { color: #4caf50; }
+        .microservices { color: #e91e63; }
+        .sonar { color: #4e89c7; }
+        .owasp { color: #ff5722; }
+        .devscope { color: #7c3aed; }
+        
+        .skill-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .skill-desc {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .animation-area {
+            height: 200px;
+            position: relative;
+            margin: 50px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .moving-icon {
+            position: absolute;
+            font-size: 3rem;
+            animation: moveAround 15s linear infinite;
+        }
+        
+        .java-icon { 
+            top: 20px; 
+            left: 5%; 
+            color: #f89820;
+            animation-delay: 0s;
+        }
+        
+        .git-icon { 
+            top: 60px; 
+            left: 15%; 
+            color: #f14e32;
+            animation-delay: 1s;
+            animation-duration: 12s;
+        }
+        
+        .devsecops-icon { 
+            top: 100px; 
+            left: 25%; 
+            color: #4caf50;
+            animation-delay: 2s;
+            animation-duration: 14s;
+        }
+        
+        .microservices-icon { 
+            top: 40px; 
+            left: 35%; 
+            color: #e91e63;
+            animation-delay: 3s;
+            animation-duration: 16s;
+        }
+        
+        .sonar-icon { 
+            top: 140px; 
+            left: 45%; 
+            color: #4e89c7;
+            animation-delay: 4s;
+            animation-duration: 18s;
+        }
+        
+        .owasp-icon { 
+            top: 80px; 
+            left: 55%; 
+            color: #ff5722;
+            animation-delay: 5s;
+            animation-duration: 13s;
+        }
+        
+        .devscope-icon { 
+            top: 120px; 
+            left: 65%; 
+            color: #7c3aed;
+            animation-delay: 6s;
+            animation-duration: 17s;
+        }
+        
+        @keyframes moveAround {
+            0% {
+                transform: translate(0, 0);
+            }
+            25% {
+                transform: translate(200px, 100px);
+            }
+            50% {
+                transform: translate(400px, 0);
+            }
+            75% {
+                transform: translate(200px, -100px);
+            }
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+        
+        .architecture-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .architecture-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffeb3b;
+        }
+        
+        .architecture-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .architecture-item {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .architecture-item h3 {
+            color: #4fc3f7;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .skill {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            @keyframes moveAround {
+                0% {
+                    transform: translate(0, 0);
+                }
+                25% {
+                    transform: translate(100px, 50px);
+                }
+                50% {
+                    transform: translate(200px, 0);
+                }
+                75% {
+                    transform: translate(100px, -50px);
+                }
+                100% {
+                    transform: translate(0, 0);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        function App() {
+            return (
+                <div className="container">
+                    <header>
+                        <h1>Desarrollador Full Stack & DevSecOps</h1>
+                        <p className="subtitle">Especializado en <span className="highlight">Java</span>, <span className="highlight">Microservicios</span> y <span className="highlight">Código Seguro</span></p>
+                    </header>
+                    
+                    <div className="animation-area">
+                        <i className="fab fa-java moving-icon java-icon"></i>
+                        <i className="fab fa-git-alt moving-icon git-icon"></i>
+                        <i className="fas fa-shield-alt moving-icon devsecops-icon"></i>
+                        <i className="fas fa-project-diagram moving-icon microservices-icon"></i>
+                        <i className="fas fa-chart-line moving-icon sonar-icon"></i>
+                        <i className="fas fa-lock moving-icon owasp-icon"></i>
+                        <i className="fas fa-laptop-code moving-icon devscope-icon"></i>
+                    </div>
+                    
+                    <div className="skills-container">
+                        <div className="skill">
+                            <i className="fab fa-java skill-icon java"></i>
+                            <h3 className="skill-name">Java</h3>
+                            <p className="skill-desc">Desarrollo de aplicaciones backend y sistemas empresariales con Java y Spring Boot.</p>
+                        </div>
+                        
+                        <div className="skill">
+                            <i className="fab fa-git-alt skill-icon git"></i>
+                            <h3 className="skill-name">Git</h3>
+                            <p className="skill-desc">Control de versiones, gestión de repositorios y colaboración en equipo con Git.</p>
+                        </div>
+                        
+                        <div className="skill">
+                            <i className="fas fa-shield-alt skill-icon devsecops"></i>
+                            <h3 className="skill-name">DevSecOps</h3>
+                            <p className="skill-desc">Integración de seguridad en el ciclo de vida de desarrollo (CI/CD) y operaciones.</p>
+                        </div>
+                        
+                        <div className="skill">
+                            <i className="fas fa-project-diagram skill-icon microservices"></i>
+                            <h3 className="skill-name">Microservicios</h3>
+                            <p className="skill-desc">Arquitectura basada en microservicios con Spring Cloud y estándares de industria.</p>
+                        </div>
+                        
+                        <div className="skill">
+                            <i className="fas fa-chart-line skill-icon sonar"></i>
+                            <h3 className="skill-name">SonarQube</h3>
+                            <p className="skill-desc">Análisis estático de código para detectar bugs, vulnerabilidades y code smells.</p>
+                        </div>
+                        
+                        <div className="skill">
+                            <i className="fas fa-lock skill-icon owasp"></i>
+                            <h3 className="skill-name">OWASP</h3>
+                            <p className="skill-desc">Protección contra vulnerabilidades web críticas siguiendo estándares OWASP.</p>
+                        </div>
+                    </div>
+                    
+                    <div className="architecture-section">
+                        <h2 className="architecture-title">Arquitectura de Microservicios</h2>
+                        <div className="architecture-content">
+                            <div className="architecture-item">
+                                <h3><i className="fas fa-sitemap"></i> Patrones de Diseño</h3>
+                                <p>Implementación de patrones como Service Discovery, Circuit Breaker, API Gateway y más.</p>
+                            </div>
+                            <div className="architecture-item">
+                                <h3><i className="fas fa-cloud"></i> Cloud Native</h3>
+                                <p>Desarrollo de aplicaciones nativas para la nube con Docker, Kubernetes y plataformas cloud.</p>
+                            </div>
+                            <div className="architecture-item">
+                                <h3><i className="fas fa-bolt"></i> Alta Disponibilidad</h3>
+                                <p>Arquitecturas escalables y resilientes con balanceo de carga y recuperación automática.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div className="architecture-section">
+                        <h2 className="architecture-title">DevScope - Código Seguro</h2>
+                        <div className="architecture-content">
+                            <div className="architecture-item">
+                                <h3><i className="fas fa-code"></i> Análisis Estático</h3>
+                                <p>Integración de SonarQube en pipelines CI/CD para análisis continuo de calidad de código.</p>
+                            </div>
+                            <div className="architecture-item">
+                                <h3><i className="fas fa-bug"></i> Detección de Vulnerabilidades</h3>
+                                <p>Escaneo de dependencias y código para identificar y corregir vulnerabilidades de seguridad.</p>
+                            </div>
+                            <div className="architecture-item">
+                                <h3><i className="fas fa-shield-virus"></i> OWASP Top 10</h3>
+                                <p>Protección contra las vulnerabilidades más críticas como inyecciones, XSS y broken authentication.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <footer>
+                        <p>© 2023 - Especialista en Arquitectura de Microservicios y DevSecOps</p>
+                        <div className="social-links">
+                            <a href="#"><i className="fab fa-github"></i></a>
+                            <a href="#"><i className="fab fa-linkedin"></i></a>
+                            <a href="#"><i className="fab fa-twitter"></i></a>
+                            <a href="#"><i className="fas fa-envelope"></i></a>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
